@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Studio — Simple One‑Page Site</title>
+  <meta name="description" content="A clean, responsive one‑page website template." />
+  <style>
+    /* ——— CSS Reset (lite) ——— */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block}
+
+    :root{
+      --bg:#0f1226;
+      --surface:#14183a;
+      --muted:#8c92b3;
+      --text:#e8ebff;
+      --primary:#6c8cff;
+      --accent:#65e5b1;
+      --ring:rgba(108,140,255,.45);
+      --radius:16px;
+      --shadow:0 10px 25px rgba(0,0,0,.25), 0 2px 6px rgba(0,0,0,.15);
+    }
+
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, #223 0%, transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      letter-spacing:.2px;
+    }
+
+    /* ——— Layout ——— */
+    .container{ width:min(1120px, 92%); margin-inline:auto }
+    section{ padding: 72px 0 }
+
+    /* ——— Top Nav ——— */
+    .nav{
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: linear-gradient(180deg, rgba(15,18,38,.85), rgba(15,18,38,.55));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{ display:flex; align-items:center; justify-content:space-between; padding:14px 0 }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.4px }
+    .brand .logo{
+      width:34px; height:34px; border-radius:10px; background:linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 6px 16px rgba(108,140,255,.5);
+    }
+    .nav a{ color:var(--text); text-decoration:none; opacity:.9 }
+    .links{ display:flex; gap:20px; align-items:center }
+    .btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; text-decoration:none; font-weight:600; border:1px solid rgba(255,255,255,.08); background:#1a1f44 }
+    .btn:hover{ box-shadow:0 0 0 3px var(--ring) inset }
+
+    /* ——— Hero ——— */
+    .hero{ padding:96px 0 72px; }
+    .hero .grid{ display:grid; grid-template-columns: 1.2fr .8fr; gap:36px; align-items:center }
+    h1{ font-size: clamp(36px, 4vw, 56px); line-height:1.1; margin:0 0 12px; letter-spacing:.3px }
+    .lead{ font-size: clamp(16px, 2.1vw, 20px); color:var(--muted); margin:0 0 26px }
+    .cta{ display:flex; gap:12px; flex-wrap:wrap }
+    .cta .primary{ background:linear-gradient(135deg, var(--primary), #89a2ff); border:none }
+    .cta .ghost{ background:transparent; border:1px solid rgba(255,255,255,.14) }
+
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    /* ——— Feature cards ——— */
+    .features .grid{ display:grid; gap:18px; grid-template-columns: repeat(3, 1fr) }
+    .card{ padding:22px; border-radius:18px; border:1px solid rgba(255,255,255,.08); background:#141943; box-shadow: var(--shadow) }
+    .card h3{ margin:0 0 8px }
+    .eyebrow{ color:var(--accent); font-weight:700; text-transform:uppercase; font-size:11px; letter-spacing:1.3px }
+
+    /* ——— About ——— */
+    .about .wrap{ display:grid; gap:24px; grid-template-columns: 1fr 1fr }
+    .about p{ color:var(--muted) }
+
+    /* ——— Footer ——— */
+    footer{ padding:40px 0; border-top:1px solid rgba(255,255,255,.08); color: #a2a8cc; font-size:14px }
+
+    /* ——— Helpers ——— */
+    .kpi{ display:flex; gap:22px; margin-top:18px }
+    .kpi .chip{ padding:10px 12px; border-radius:14px; background:#101334; border:1px solid rgba(255,255,255,.08) }
+
+    /* ——— Responsive ——— */
+    @media (max-width: 900px){
+      .hero .grid, .about .wrap{ grid-template-columns: 1fr }
+      .features .grid{ grid-template-columns: 1fr 1fr }
+    }
+    @media (max-width: 640px){
+      .links{ display:none }
+      .features .grid{ grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+  <!-- ——— NAV ——— -->
+  <nav class="nav" aria-label="Primary">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Acme Studio home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Acme Studio</span>
+      </a>
+      <div class="links">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#contact">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ——— HERO ——— -->
+  <header id="home" class="hero">
+    <div class="container grid">
+      <div>
+        <p class="eyebrow">Modern, fast, delightful</p>
+        <h1>Build a beautiful web presence in minutes</h1>
+        <p class="lead">This lightweight one‑page template helps you launch fast with clean typography, accessible colors, and a flexible layout that adapts to any screen.</p>
+        <div class="cta">
+          <a class="btn primary" href="#features">See Features</a>
+          <a class="btn ghost" href="#contact">Contact Us</a>
+        </div>
+        <div class="kpi">
+          <div class="chip">No frameworks required</div>
+          <div class="chip">100% responsive</div>
+          <div class="chip">WCAG‑friendly</div>
+        </div>
+      </div>
+      <aside class="panel" aria-label="Preview">
+        <h3 style="margin:0 0 10px">What you get</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Single‑file HTML, CSS, and a dash of JS</li>
+          <li>Sticky, translucent navigation</li>
+          <li>Cards, grids, and a polished hero</li>
+          <li>Ready‑to‑edit sections: features, about, contact</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ——— FEATURES ——— -->
+  <section id="features" class="features">
+    <div class="container">
+      <p class="eyebrow">Features</p>
+      <h2 style="margin-top:6px">Everything you need, nothing you don't</h2>
+      <div class="grid" role="list">
+        <article class="card" role="listitem">
+          <h3>Responsive Layout</h3>
+          <p>Looks great on phones, tablets, and desktops without extra tweaks. The grid gracefully collapses as screens get smaller.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Accessible by Default</h3>
+          <p>Semantic HTML, labeled landmarks, and mindful contrast help everyone enjoy your content.</p>
+        </article>
+        <article class="card" role="listitem">
+          <h3>Easy to Customize</h3>
+          <p>Change colors, text, and sections right in this file. No build tools or frameworks required.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— ABOUT ——— -->
+  <section id="about" class="about">
+    <div class="container wrap">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 style="margin-top:6px">A tiny template with big ambitions</h2>
+        <p>Acme Studio is a fictional brand for this demo. Replace the copy with your own story and you're ready to go. Keep it short, highlight the value, and invite visitors to say hello.</p>
+        <p>Pro tip: ship early, iterate often, and focus on clear messaging over fancy effects.</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Quick Specs</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted)">
+          <li>Single file, ~200 lines</li>
+          <li>No external dependencies</li>
+          <li>ARIA landmarks + labels</li>
+          <li>Works offline once saved</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ——— CONTACT ——— -->
+  <section id="contact" class>
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin-top:6px">Let's work together</h2>
+      <form class="panel" onsubmit="event.preventDefault(); alert('Thanks! We\'ll get back to you soon.');">
+        <div style="display:grid; gap:14px; grid-template-columns:1fr 1fr">
+          <label>First name<br>
+            <input required name="first" placeholder="Ada" aria-label="First name">
+          </label>
+          <label>Last name<br>
+            <input required name="last" placeholder="Lovelace" aria-label="Last name">
+          </label>
+        </div>
+        <div style="margin-top:12px">
+          <label>Email<br>
+            <input required type="email" name="email" placeholder="you@example.com" aria-label="Email">
+          </label>
+        </div>
+        <div style="margin-top:12px">
+          <label>Message<br>
+            <textarea name="message" rows="4" placeholder="Tell us about your project" aria-label="Message"></textarea>
+          </label>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; margin-top:16px">
+          <button class="btn primary" type="submit">Send Message</button>
+          <a class="btn ghost" href="#home">Back to top</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap">
+      <span>© <span id="year"></span> Acme Studio</span>
+      <span><a href="#about">Privacy</a> · <a href="#about">Terms</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      })
+    });
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Basic input styles
+    const style = document.createElement('style');
+    style.textContent = `input, textarea{ width:100%; padding:12px 14px; border-radius:12px; background:#0f1336; color:var(--text); border:1px solid rgba(255,255,255,.12); outline:none } input:focus, textarea:focus{ box-shadow:0 0 0 3px var(--ring) } label{ font-size:14px; color:#b9bfdf }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
